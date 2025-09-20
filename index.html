@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 CineWorld - Films populaires</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --gold: #facc15;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: var(--dark-blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold) !important;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding-left: 40px;
+            border-radius: 20px;
+            border: none;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            color: #6c757d;
+        }
+        
+        .movie-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .movie-poster {
+            height: 350px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .movie-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+        
+        .rating {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-details {
+            background-color: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-details:hover {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background-color: var(--dark-blue);
+            color: white;
+            border-bottom: none;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        .modal-poster {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .movie-info {
+            margin-bottom: 1rem;
+        }
+        
+        .movie-info span {
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+        
+        .btn-trailer {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+            font-weight: 600;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-trailer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(250, 204, 21, 0.3);
+        }
+        
+        .section-title {
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-camera-reels me-2"></i>CineWorld
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Populaires</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">À l'affiche</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control ps-4" id="searchInput" placeholder="Rechercher un film...">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h2 class="section-title">Films populaires</h2>
+        
+        <div class="row" id="moviesContainer">
+            <!-- Movies will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Movie Details Modal -->
+    <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="movieModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img src="" class="modal-poster" id="modalPoster" alt="Movie Poster">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="movie-info">
+                                <p><span>Note:</span> <span id="modalRating"></span></p>
+                                <p><span>Genre:</span> <span id="modalGenre"></span></p>
+                                <p><span>Durée:</span> <span id="modalDuration"></span></p>
+                                <p><span>Réalisateur:</span> <span id="modalDirector"></span></p>
+                                <p><span>Acteurs:</span> <span id="modalActors"></span></p>
+                            </div>
+                            <h6 class="mt-4 mb-2">Synopsis</h6>
+                            <p id="modalSynopsis"></p>
+                            <button class="btn btn-trailer mt-3">
+                                <i class="bi bi-play-fill me-2"></i>Regarder bande-annonce
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-camera-reels me-2"></i>CineWorld</h5>
+                    <p class="mt-3">Découvrez les meilleurs films du moment et trouvez votre prochain film préféré.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liens utiles</h5>
+                    <ul class="footer-links list-unstyled mt-3">
+                        <li class="mb-2"><a href="#">À propos</a></li>
+                        <li class="mb-2"><a href="#">Conditions d'utilisation</a></li>
+                        <li class="mb-2"><a href="#">Politique de confidentialité</a></li>
+                        <li class="mb-2"><a href="#">Nous contacter</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Suivez-nous</h5>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center pt-2">
+                <p class="mb-0">© 2023 CineWorld. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample movie data
+        const movies = [
+            {
+                id: 1,
+                title: "Interstellar",
+                poster: "http://static.photos/technology/640x360/1",
+                rating: "4.8/5",
+                genre: "Science-fiction, Aventure",
+                duration: "2h 49min",
+                director: "Christopher Nolan",
+                actors: "Matthew McConaughey, Anne Hathaway, Jessica Chastain",
+                synopsis: "Un groupe d'explorateurs utilise un vaisseau spatial récemment découvert pour franchir les trous de ver et explorer les possibilités de voyage interstellaire alors que l'humanité lutte pour sa survie."
+            },
+            {
+                id: 2,
+                title: "The Dark Knight",
+                poster: "http://static.photos/black/640x360/2",
+                rating: "4.9/5",
+                genre: "Action, Thriller",
+                duration: "2h 32min",
+                director: "Christopher Nolan",
+                actors: "Christian Bale, Heath Ledger, Aaron Eckhart",
+                synopsis: "Batman s'allie avec James Gordon et Harvey Dent pour lutter contre le chaos organisé semé par un criminel connu sous le nom de Joker."
+            },
+            {
+                id: 3,
+                title: "Inception",
+                poster: "http://static.photos/abstract/640x360/3",
+                rating: "4.7/5",
+                genre: "Science-fiction, Thriller",
+                duration: "2h 28min",
+                director: "Christopher Nolan",
+                actors: "Leonardo DiCaprio, Joseph Gordon-Levitt, Ellen Page",
+                synopsis: "Un voleur qui s'infiltre dans les rêves des autres pour voler leurs secrets doit accomplir l'inverse : implanter une idée dans l'esprit d'une cible."
+            },
+            {
+                id: 4,
+                title: "Pulp Fiction",
+                poster: "http://static.photos/vintage/640x360/4",
+                rating: "4.8/5",
+                genre: "Crime, Drame",
+                duration: "2h 34min",
+                director: "Quentin Tarantino",
+                actors: "John Travolta, Uma Thurman, Samuel L. Jackson",
+                synopsis: "Les vies de deux hommes de main, d'un boxeur, de la femme d'un gangster et d'un couple de petits braqueurs s'entrecroisent dans une histoire de crime à Los Angeles."
+            },
+            {
+                id: 5,
+                title: "The Shawshank Redemption",
+                poster: "http://static.photos/blue/640x360/5",
+                rating: "4.9/5",
+                genre: "Drame",
+                duration: "2h 22min",
+                director: "Frank Darabont",
+                actors: "Tim Robbins, Morgan Freeman, Bob Gunton",
+                synopsis: "Deux hommes emprisonnés se lient d'amitié au fil des ans, trouvant réconfort et rédemption ultime grâce à des actes de décence commune."
+            },
+            {
+                id: 6,
+                title: "The Godfather",
+                poster: "http://static.photos/vintage/640x360/6",
+                rating: "4.9/5",
+                genre: "Crime, Drame",
+                duration: "2h 55min",
+                director: "Francis Ford Coppola",
+                actors: "Marlon Brando, Al Pacino, James Caan",
+                synopsis: "Le patriarche vieillissant d'une dynastie criminelle organise le transfert de son empire clandestin à son fils réticent."
+            },
+            {
+                id: 7,
+                title: "Fight Club",
+                poster: "http://static.photos/black/640x360/7",
+                rating: "4.6/5",
+                genre: "Drame",
+                duration: "2h 19min",
+                director: "David Fincher",
+                actors: "Brad Pitt, Edward Norton, Helena Bonham Carter",
+                synopsis: "Un employé de bureau insomniaque et un fabricant de savon diabolique forment un club de combat souterrain qui évolue vers quelque chose de bien plus grand."
+            },
+            {
+                id: 8,
+                title: "The Matrix",
+                poster: "http://static.photos/technology/640x360/8",
+                rating: "4.7/5",
+                genre: "Action, Science-fiction",
+                duration: "2h 16min",
+                director: "Lana Wachowski, Lilly Wachowski",
+                actors: "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss",
+                synopsis: "Un pirate informatique apprend d'insurgés mystérieux la véritable nature de sa réalité et son rôle dans la guerre contre ses contrôleurs."
+            }
+        ];
+
+        // Display movies
+        const moviesContainer = document.getElementById('moviesContainer');
+        
+        function displayMovies(moviesToDisplay) {
+            moviesContainer.innerHTML = '';
+            
+            moviesToDisplay.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'col-md-6 col-lg-4 col-xl-3';
+                movieCard.innerHTML = `
+                    <div class="card movie-card">
+                        <img src="${movie.poster}" class="movie-poster" alt="${movie.title}">
+                        <div class="card-body">
+                            <h5 class="movie-title">${movie.title}</h5>
+                            <div class="rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star${movie.rating.startsWith('4.') ? '-half' : '-fill'}"></i>
+                                <span class="ms-2">${movie.rating}</span>
+                            </div>
+                            <button class="btn btn-details w-100" onclick="showMovieDetails(${movie.id})">
+                                Voir détails
+                            </button>
+                        </div>
+                    </div>
+                `;
+                moviesContainer.appendChild(movieCard);
+            });
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const filteredMovies = movies.filter(movie => 
+                movie.title.toLowerCase().includes(searchTerm)
+            );
+            displayMovies(filteredMovies);
+        });
+
+        // Show movie details in modal
+        function showMovieDetails(movieId) {
+            const movie = movies.find(m => m.id === movieId);
+            if (!movie) return;
+            
+            document.getElementById('movieModalTitle').textContent = movie.title;
+            document.getElementById('modalPoster').src = movie.poster;
+            document.getElementById('modalRating').textContent = movie.rating;
+            document.getElementById('modalGenre').textContent = movie.genre;
+            document.getElementById('modalDuration').textContent = movie.duration;
+            document.getElementById('modalDirector').textContent = movie.director;
+            document.getElementById('modalActors').textContent = movie.actors;
+            document.getElementById('modalSynopsis').textContent = movie.synopsis;
+            
+            const modal = new bootstrap.Modal(document.getElementById('movieModal'));
+            modal.show();
+        }
+
+        // Initialize
+        displayMovies(movies);
+    </script>
+</body>
+</html>
